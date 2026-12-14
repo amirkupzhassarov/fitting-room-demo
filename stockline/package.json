@@ -1,0 +1,10 @@
+{
+  "name": "stockline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc app.ts model.ts --strict --target es2022 --module nodenext --outDir dist",
+    "test": "npm run build && node --test model.test.mjs"
+  },
+  "devDependencies": {"typescript":"5.9.3"}
+}
