@@ -1,0 +1,103 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma snu · Konfigurator materaca</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1510px;padding:0 4%;color:#202e31;font:15px/1.45 "Segoe UI",Arial,sans-serif;background:#fffefa}button,select,input{font:inherit;color:inherit;min-width:0;border:1px solid #d9dcd8;background:white;padding:10px 13px;border-radius:10px;cursor:pointer}input{cursor:text}button:hover{background:#e9ece7}button:disabled{opacity:.25;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d48c45}header,.line,.tools,.sum,.row,.col{display:flex;align-items:center;gap:10px}header,.line,.sum{justify-content:space-between}header{height:78px;border-bottom:1px solid #e4e5df;margin-bottom:28px}strong{font-weight:600}header strong{font:26px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:10px}header button,.tools button,.ghost{border:none;background:none;font-size:14px}.tools{gap:3px}.pill{padding:6px 10px;color:#616960;background:#f1f1ea;border-radius:20px;font-size:12px}main{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(410px,1fr);align-items:start;gap:4.4%}aside{position:sticky;top:14px}figure{margin:0;background:radial-gradient(ellipse at 40% 40%,#faf9f6,#ebeae3);padding:18px;border-radius:24px;overflow:hidden}figure .line{flex-wrap:wrap}#drawing{display:block;width:100%;height:clamp(310px,51vh,600px);overflow:visible}#drawing g[data-key]{cursor:pointer;transition:filter .2s}#drawing g[data-key]:hover{filter:brightness(1.07)}.tabs{display:flex;background:#dedfd85c;padding:4px;border-radius:24px}.tabs button{font-size:13px;background:none;border:0;padding:7px 13px;border-radius:20px}.tabs .on{background:white;box-shadow:0 1px 4px #0001}figcaption,small,.muted{font-size:13px;color:#606c6c}figcaption{text-align:center}h1,h2,p{margin:0}h1{font:clamp(33px,3.1vw,54px)/1.1 Georgia;letter-spacing:-1.6px}h2{font-weight:600;font-size:18px;letter-spacing:-.4px}section{padding:21px 0;border-bottom:1px solid #dedfd9}section .line{margin-bottom:12px}.sum{padding:20px 4px;flex-wrap:wrap}.price{font-size:29px;letter-spacing:-1.2px;font-weight:600}.primary{background:#203d39;color:white;border-color:#203d39;font-weight:600;padding:13px 20px}.primary:hover{background:#345951}.right{display:flex;flex-direction:column;gap:5px}#sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#sizes button{font-size:14px;padding:9px 0}.sel{border-color:#204940;background:#eaf1ec;box-shadow:inset 0 0 0 .5px #204940}.row{padding:10px 0;border-bottom:1px solid #edede8;gap:6px}.row strong{flex:1;font-size:14px}.dot{display:inline-block;width:15px;height:15px;border-radius:5px;box-shadow:inset 0 0 0 1px #0001;flex:none}.row button{padding:6px;width:32px;height:34px;display:grid;place-items:center;border:0;background:transparent}.row button:hover:enabled{background:#e8ebe6}.row select{padding:6px 3px;font-size:14px}.row.active{background:#edf1eb;border-radius:10px;padding-inline:6px}.felt{padding:4px 0 4px 22px;font-size:12px;color:#667173}.felt svg{vertical-align:-2px;margin-right:6px}.col{align-items:stretch;gap:8px}.col>*{flex:1;min-width:0}label{display:block;font-size:13px}label input{width:100%;margin-top:4px}.cover{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cover button{font-size:13px;padding:7px}.cover i{display:block;height:32px;border-radius:5px;margin-bottom:5px;background:repeating-linear-gradient(45deg,#ffffff28 0 2px,#00000008 2px 6px),var(--color)}dialog{width:min(510px,96vw);border:0;border-radius:20px;padding:24px;max-height:90dvh;color:inherit}dialog::backdrop{background:#12262560;backdrop-filter:blur(4px)}dialog .line{margin:8px 0}dialog input{width:100px}dialog button{margin-top:8px}#menu button{width:100%;display:flex;gap:10px;align-items:center;margin-top:6px}footer{padding:28px 0}#custom{margin-top:10px}#error{color:#a62618}.tools button{padding:8px}.num{font-variant-numeric:tabular-nums}#metrics{display:flex;gap:20px;padding:15px 2px;border-bottom:1px solid #e1e3dd}#metrics strong{display:block;font-size:18px}#metrics div{flex:1}#metrics div:last-child{text-align:right}#metrics div:nth-child(2){text-align:center}
+@media(max-width:900px){body{max-width:680px}main{display:block}aside{position:static}header{margin-bottom:14px;height:64px}#drawing{height:clamp(225px,66vw,390px)}figure{padding:11px}header strong{font-size:21px}header .pill{display:none}.tools button{font-size:13px;padding:6px}h1{font-size:32px}#metrics{gap:5px}#metrics strong{font-size:16px}.row{gap:2px}.row strong{font-size:13px;margin-left:4px}#sizes button{font-size:13px}.row button{width:28px}.sum{padding:13px 0}.price{font-size:23px}.primary{padding:12px}.cover button{font-size:12px}.tabs button{padding:6px 9px}figcaption{font-size:12px}.sum small{font-size:12px}}
+@media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{position:static;width:100%;max-height:none}dialog::backdrop{background:white}}
+</style>
+<header><div class="line"><strong><svg width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="#28554d" stroke-width="2.5"><path d="M1 9Q7 1 15 7T29 5M1 15Q7 7 15 13T29 11M1 21Q7 13 15 19T29 17"/></svg>Forma snu</strong><span class="pill">Prototyp</span></div><div class="tools"><button onclick="prices()">Cennik demo</button><button onclick="resetAll()">Od nowa</button></div></header>
+<main><aside><figure><div class="line"><div class="tabs"><button id="split" onclick="mode(1)">Warstwy</button><button id="whole" onclick="mode(0)">W całości</button></div><small id="count"></small></div>
+<svg id="drawing" viewBox="0 0 660 490" aria-label="Przekrój materaca"></svg><figcaption>Wybierz warstwę na rysunku, aby znaleźć ją na liście.</figcaption></figure>
+<div id="metrics"></div><div class="sum"><div><small>Cena przykładowa</small><div class="price num" aria-live="polite" id="price"></div></div><button id="summary" class="primary" onclick="summary()">Podsumowanie</button></div></aside>
+<div><h1>Twój materac</h1>
+<section><div class="line"><h2>Rozmiar <small>cm</small></h2><button id="other" class="ghost" onclick="customSize()">Własny wymiar</button></div><div id="sizes"></div>
+<div hidden id="custom"><div class="col"><label>Szerokość (cm)<input id="w" type="number" min="40" max="260" step="1"></label><label>Długość (cm)<input id="l" type="number" min="80" max="260" step="1"></label></div><small>Tolerancja wykonania ±3 cm. Cena według wpisanych wymiarów.</small></div><p role="alert" id="error"></p></section>
+<section><div class="line"><h2>Układ warstw</h2><button onclick="addMenu()">＋ Dodaj warstwę</button></div><small>Od góry do dołu</small><div id="layers"></div></section>
+<section><div class="line"><h2>Pokrowiec</h2></div><div class="cover" id="covers"></div></section>
+<footer class="muted">Prototyp demonstracyjny. Ceny, grubości i zasady produkcji wymagają potwierdzenia. Konfiguracja nie stanowi oferty handlowej.</footer></div></main>
+<dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),money=v=>(v/100).toLocaleString('pl-PL',{style:'currency',currency:'PLN'}),num=v=>v.toLocaleString('pl-PL')
+const mats=[
+['Pianka T25','#e7c191', [2,3,4,5,6,8,10],5],
+['Pianka HR35','#91bdb7',[2,3,4,5,6,8,10],9],
+['Pianka VISCO','#98b1d0',[2,3,4,5,6,8],14],
+['Pianka PURTEX','#b9b0d0',[2,3,4,5,6],18],
+['Pianka masująca','#db9f94',[5],11],
+['Pianka KOSTKA','#b8c68a',[5],10],
+['Mata kokosowa','#ad7950',[1],22],
+['POCKET 12','#c3c9ce',[12],8],
+['POCKET 18','#c3c9ce',[18],7],
+['Filc ochronny','#686862',[.5],10]]
+const covers=[['FALA','#f7f5ee',35],['ALOE VERA','#d3e1ce',42],['SILVER','#c6cbd0',48],['ICE','#d9ecf5',55],['TENCEL','#eadfcd',59],['Czarny','#373d41',46]]
+const defaults=[...mats.map(m=>m[3]),...covers.map(c=>c[2])].map(n=>100*n)
+let rates=defaults.slice(),layers,W,H,cover,spread,active=-1,valid=true
+try{let v=JSON.parse(localStorage.getItem('forma-demo-rates'));if(v?.length===16&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=999999))rates=v}catch{}
+const spring=i=>i===7||i===8
+function stack(){return layers.flatMap(([i,h],key)=>{let a={i,h,key},f={i:9,h:.5,key,locked:true};return spring(i)?[f,a,f]:[a]})}
+function resetAll(){layers=[[2,3],[1,2],[8,18],[0,3]];cover=0;spread=1;active=-1;setSize(160)}
+function setSize(n){W=n;H=200;$('w').value=W;$('l').value=H;$('custom').hidden=true;valid=true;render()}
+function customSize(){$('custom').hidden=false;render();$('w').focus()}
+$('w').oninput=$('l').oninput=()=>{valid=['w','l'].every(k=>$(k).value&&$(k).checkValidity());if(valid){W=+$('w').value;H=+$('l').value}metrics();draw()}
+function mode(s){spread=s;draw()}
+function charge(i,h=1){return Math.round(rates[i]*W*H*(h*10)/100000)}
+function total(){return stack().reduce((v,r)=>v+charge(r.i,r.h),charge(10+cover))}
+function metrics(){
+$('error').textContent=valid?'':'Podaj pełne centymetry. Szerokość 40–260, długość 80–260.'
+$('metrics').innerHTML=[['Rozmiar',valid?W+' × '+H+' cm':'—'],['Wysokość',num(stack().reduce((s,r)=>s+r.h,0))+' cm'],['Pokrowiec',covers[cover][0]]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')
+$('price').textContent=valid&&layers.length?money(total()):'—';$('summary').disabled=!valid||!layers.length
+}
+
+const arrow=(dir)=>'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+(dir===0?'M4 4L12 12M4 12L12 4':dir<0?'M3 10L8 5L13 10':'M3 6L8 11L13 6')+'"/></svg>'
+function move(k,d){if(d){[layers[k],layers[k+d]]=[layers[k+d],layers[k]];active=k+d}else{layers.splice(k,1);active=-1}render()}
+function render(){
+$('sizes').innerHTML=[80,90,100,120,140,160,180,200].map(n=>'<button class="'+($('custom').hidden&&W===n?'sel':'')+'" onclick="setSize('+n+')">'+n+' × 200</button>').join('')
+$('other').classList.toggle('sel',!$('custom').hidden)
+$('layers').innerHTML=stack().map(({i,h,key:k,locked})=>{
+let [name,color,opts]=mats[i]
+if(locked)return '<div class="felt"><svg width="12" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3 6V4a3 3 0 0 1 6 0v2"/></svg>Filc ochronny · 0,5 cm · automatycznie</div>'
+return '<div class="row '+(active===k?'active':'')+'" id="layer'+k+'"><i class="dot" style="background:'+color+'"></i><strong>'+name+'</strong>'+(opts.length===1?'<small>'+num(h)+' cm</small>':'<select aria-label="Grubość '+name+'" onchange="layers['+k+'][1]=+this.value;active='+k+';render()">'+opts.map(v=>'<option value="'+v+'" '+(h===v?'selected':'')+'>'+v+' cm</option>').join('')+'</select>')+[-1,1,0].map(d=>'<button aria-label="'+['W górę','Usuń','W dół'][d+1]+' '+name+'" '+(k+d<0||k+d>=layers.length?'disabled':'')+' onclick="move('+k+','+d+')">'+arrow(d)+'</button>').join('')+'</div>'
+}).join('')||'<p>Dodaj pierwszą warstwę.</p>'
+$('covers').innerHTML=covers.map(([name,c],j)=>'<button class="'+(j===cover?'sel':'')+'" onclick="cover='+j+';render()"><i style="--color:'+c+'"></i>'+name+'</button>').join('')
+metrics();draw()
+}
+function choose(k){active=k;render();$('layer'+k).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function draw(){
+$('split').classList.toggle('on',!!spread);$('whole').classList.toggle('on',!spread)
+let a=stack();$('count').textContent='Liczba warstw: '+a.length
+if(!valid||!a.length){$('drawing').innerHTML='';return}
+let gap=spread?18:0,wide=400*W/160,depth=H*.87,dy=H*.65,rise=wide*.15
+let base=(x,y,z)=>'matrix(1 .15 '+depth/dy+' -1 '+x+' '+(y-z)+')'
+let top=a.reduce((v,r)=>v+r.h*5+gap,0)+9,bw=wide+depth,bh=top+dy+rise,scale=Math.min(605/bw,431/bh,1.32)
+let svg='<defs><linearGradient id="light" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".19"/><stop offset="1" stop-color="#23190f" stop-opacity=".17"/></linearGradient><pattern id="foam" width="9" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#19232a" opacity=".18"/><circle cx="6" cy="6" r="1" fill="#fff" opacity=".38"/></pattern><pattern id="stitch" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 17L17 0L34 17L17 34Z" fill="none" stroke="#817e78" stroke-opacity=".21"/><path d="M0 19L17 2L34 19L17 36" fill="none" stroke="#fff" stroke-opacity=".55"/></pattern><filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="12"/></filter></defs>'
+svg+='<g transform="translate('+(660-bw*scale)/2+' '+((490-bh*scale)/2+(top+dy)*scale)+') scale('+scale+')"><rect filter="url(#blur)" transform="'+base(0,12,0)+'" width="'+wide+'" height="'+dy+'" fill="#392919" opacity=".25"/>'
+let z=0
+for(let r of [...a].reverse().concat([{i:10,h:1.8}])){
+let {i,h,key}=r,c=i===10?covers[cover][1]:mats[i][1],t=h*5
+let tex=i===10?'stitch':'foam'
+let face=(width,side)=>{
+let n=Math.max(2,Math.round(width/(side?11:20))),u=width/n
+let s='<rect width="'+width+'" height="'+t+'" fill="'+c+'"/>'
+if(spring(i)){
+for(let j=0;j<n;j++){s+='<g transform="translate('+j*u+' 0) scale('+u/20+' '+t/90+')"><rect width="19.5" height="90" rx="8" fill="#edf0ef" stroke="#9da9ad"/><path d="M4 4'+Array.from({length:7},(_,i)=>' c16 2 16 5 6 7 c-8 1 -10 4 -6 5').join('')+'" stroke="#85969b" stroke-width="1.4" fill="none"/></g>'}
+}else s+='<rect width="'+width+'" height="'+t+'" fill="url(#'+tex+')"/>'
+return s+'<rect width="'+width+'" height="'+t+'" fill="url(#edge)"/>'+(side?'<rect width="'+width+'" height="'+t+'" fill="#172430" opacity=".17"/>':'')}
+svg+='<g '+(i===10?'':'data-key="'+key+'" onclick="choose('+key+')"')+'><title>'+(i===10?covers[cover][0]:mats[i][0]+' · '+num(h)+' cm')+'</title><g transform="matrix(1 .15 0 1 0 '+(-z-t)+')">'+face(wide,false)+'</g><g transform="matrix('+depth/dy+' -1 0 1 '+wide+' '+(rise-z-t)+')">'+face(dy,true)+'</g><g transform="'+base(0,0,z+t)+'"><rect width="'+wide+'" height="'+dy+'" fill="'+c+'"/><rect width="'+wide+'" height="'+dy+'" fill="url(#'+tex+')"/><rect width="'+wide+'" height="'+dy+'" fill="url(#light)" stroke="'+(active===key?'#15463b':'#fff6')+'" stroke-width="'+(active===key?2:1)+'"/></g></g>'
+z+=t+gap
+}
+$('drawing').innerHTML=svg+'</g>'
+}
+const modal=$('modal')
+function show(title,html){modal.innerHTML='<div class="line"><h2>'+title+'</h2><button aria-label="Zamknij" onclick="modal.close()">×</button></div>'+html;modal.showModal()}
+function addMenu(){show('Dodaj na górze','<div id="menu">'+mats.map(([n,c,o],i)=>'<button onclick="add('+i+')"><i class="dot" style="background:'+c+'"></i>'+n+'<small>'+o.map(num).join(' / ')+' cm</small></button>').join('')+'</div>')}
+function add(i){layers.unshift([i,mats[i][2][0]]);active=0;modal.close();render()}
+function prices(){
+show('Cennik demo','<p>Stawki w zł za m² i 1 cm grubości. Pokrowce za m². Zmiany dotyczą tylko tej przeglądarki.</p><form id="fees">'+mats.concat(covers).map(([n],i)=>'<label class="line">'+n+'<input required type="number" min="0" max="9999.99" step=".01" value="'+rates[i]/100+'"></label>').join('')+'<button class="primary">Zapisz ceny</button> <button type="button" onclick="restore()">Domyślne</button></form>')
+$('fees').onsubmit=e=>{e.preventDefault();rates=[...$('fees').querySelectorAll('input')].map(el=>Math.round(el.valueAsNumber*100));try{localStorage.setItem('forma-demo-rates',JSON.stringify(rates))}catch{alert('Zmiany tylko na czas sesji.')}modal.close();metrics()}
+}
+function restore(){$('fees').querySelectorAll('input').forEach((el,i)=>el.value=defaults[i]/100)}
+function summary(){
+show('Twój materac · '+W+' × '+H+' cm','<small>Od góry do dołu · ceny przykładowe</small><div class="line">Pokrowiec '+covers[cover][0]+'<b>'+money(charge(cover+10))+'</b></div>'+stack().map(r=>'<div class="line">'+mats[r.i][0]+' · '+num(r.h)+' cm<b>'+money(charge(r.i,r.h))+'</b></div>').join('')+'<hr><div class="line"><strong>Razem · '+num(stack().reduce((v,r)=>v+r.h,0))+' cm</strong><b>'+money(total())+'</b></div><small>Wysokość obejmuje wkład i filc, bez pokrowca. Wizualizacja poglądowa. To nie jest oferta handlowa.</small><br><button class="primary" onclick="window.print()">Drukuj / PDF</button>')
+}
+resetAll()
+</script></html>
+
