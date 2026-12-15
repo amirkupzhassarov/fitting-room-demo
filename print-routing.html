@@ -1,0 +1,70 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pracownia · Realizacja zamówień</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;color:#212522;background:#fcfbf8;padding:0 4%;font:15px/1.5 "Segoe UI",sans-serif}header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:82px;border-bottom:1px solid #dfded7}header b{font:28px Georgia;letter-spacing:-1.4px}header b:before{content:"";display:inline-block;width:19px;height:19px;background:#c24f32;border-radius:50% 50% 0 0;margin-right:9px}small,label,footer{font-size:13px;color:#62645f}h1,h2,h3,p,figure{margin:0}h1{font:clamp(32px,4.1vw,57px)/1.08 Georgia;letter-spacing:-.045em;margin:34px 0 12px}h2{font:29px Georgia;letter-spacing:-.8px}h3{font-size:17px;font-weight:600}.intro{color:#595c58;font-size:16px;margin-bottom:30px}main{display:grid;grid-template-columns: .9fr 1.12fr;gap:5%;align-items:start}.art{background:linear-gradient(125deg,#ede9df,#d5d0c6);height:415px;border-radius:16px;display:grid;place-items:center;overflow:hidden;position:relative}.art:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff6 20%,transparent 20%,transparent 23%,#fff4 23%,#fff4 42%,transparent 42%);filter:blur(10px)}svg{height:78%;position:absolute;max-width:85%;background:#fffdf4;border:6px solid #312f28;box-shadow:2px 4px 4px #0003,12px 18px 24px #37281e36;transition:height .35s}figcaption{margin:15px 0}.pill{font-size:12px;padding:6px 12px;border-radius:20px;background:#ebeae5}.opts{display:flex;gap:6px;flex-wrap:wrap}button,select{border:1px solid #d9d9d2;font:inherit;font-size:14px;padding:10px 14px;color:inherit;background:white;border-radius:9px;cursor:pointer}button:hover{border-color:#335b4d}button[aria-pressed=true],.primary{background:#203e34;color:white;border-color:#203e34}.block{margin:17px 0}label{display:block;margin-bottom:7px}select{width:100%;margin-top:6px}.result{background:#e5efe7;color:#1b4836;border-radius:15px;padding:20px;margin:18px 0}.result.own{background:#e7eef5;color:#283e58}.result.hold{background:#f9e8da;color:#75371e}.result p{font-size:14px;margin-top:8px}.result small{color:inherit}.route{border-top:1px solid #0002;padding-top:12px;margin-top:15px;font-size:13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{font-size:14px;color:#383d38;display:flex;align-items:center;gap:6px}input{accent-color:#203e34;width:17px;height:17px}section{border-top:1px solid #dddcd6;margin:32px 0 12px;padding:21px 0}.log{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:8px;padding:11px 0;border-bottom:1px solid #e8e7e0;font-size:14px}.log span:last-child{text-align:right}footer{padding:15px 0 30px}#status{font-size:13px}.row{flex-wrap:wrap}button:disabled{opacity:.4;cursor:default}#sku{font:13px monospace}#dest{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px}
+@media(max-width:780px){main{display:block}.art{height:260px}header{height:64px}header b{font-size:23px}.opts button{padding:9px 11px}.intro{font-size:14px;margin-bottom:18px}h1{margin-top:23px}figcaption{margin-bottom:25px}.log{grid-template-columns:1fr 1fr}.log span:nth-child(even){text-align:right}.controls{grid-template-columns:1fr;gap:4px}footer{flex-wrap:wrap}.result{padding:16px}section{margin-top:22px}}
+</style>
+<header><b>Pracownia</b><span class="pill">Demo · Shopify</span></header>
+<h1>Jeden produkt, dwie drogi wysyłki</h1><p class="intro">Zmień kraj dostawy i sprawdź, kto powinien zrealizować zamówienie. Karta produktu pozostaje ta sama.</p>
+<main><figure><div class="art">
+<svg viewBox="0 0 300 420" role="img" aria-label="Autorska grafika abstrakcyjna z tarczą słońca nad wybrzeżem">
+<defs><clipPath id="p"><path d="M21 21h258v350H21z"/></clipPath><pattern id="lines" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 2h7" stroke="#f1e4bd" stroke-width="1"/></pattern></defs>
+<g clip-path="url(#p)"><path fill="#eee3c8" d="M0 0h300v400H0z"/><circle cx="183" cy="142" r="81" fill="#d55434"/><path fill="#2e6062" d="M0 198h300v220H0z"/><path fill="url(#lines)" d="M0 198h300v220H0z"/><path fill="#193b35" d="M0 88Q88 98 80 175T178 254Q45 260 0 313"/><path fill="#be9467" d="M300 194Q269 208 255 250T140 312T38 390H301"/><path fill="#ae432b" d="M300 246Q292 299 229 314T116 392H300"/></g>
+<text x="22" y="395" font-family="Georgia" font-size="14">Costa / 01</text><text x="279" y="394" text-anchor="end" font-family="Arial" font-size="7" letter-spacing="2">EDYCJA STUDYJNA</text></svg></div>
+<figcaption class="row"><div><h2>Costa / 01</h2><small>Papier artystyczny · 310 g/m²</small></div><div class="opts" id="formats"></div></figcaption></figure>
+<div><div class="row"><h3>Symulacja zamówienia</h3><span id="sku"></span></div>
+<div class="block"><label>Kraj dostawy</label><div id="countries" class="opts"></div></div>
+<div class="controls"><label>Płatność<select id="paid"><option value="yes">Opłacone</option><option value="no">Oczekiwanie</option><option value="cancel">Anulowane</option></select></label>
+<label>Adres dostawy<select id="address"><option value="ok">Kompletny</option><option value="missing">Brak kodu pocztowego</option></select></label></div>
+<label class="check"><input type="checkbox" id="linked" checked>Wariant powiązany z Creativehub</label>
+<div id="result" aria-live="polite" class="result"><div id="dest"></div><h2 id="who"></h2><p id="why"></p><div class="route" id="action"></div></div>
+<div class="row"><button class="primary" id="add">Zapisz próbę</button><button id="pair">Porównaj USA i Polskę</button></div>
+</div></main>
+<section><div class="row"><h3 id="count">Próby</h3><div class="opts"><button id="clear">Wyczyść</button><button id="csv">Pobierz CSV</button></div></div>
+<p id="status" role="status"></p><div id="list"></div></section>
+<footer>Prototyp reguł na fikcyjnych danych. Bez połączenia z Shopify i Creativehub. Żadna próba nie uruchamia druku, płatności ani wysyłki.</footer>
+<script>
+const $=k=>document.getElementById(k)
+let country='US',size='A3',log=[]
+const names={US:'USA',PL:'Polska',GB:'Wielka Brytania',DE:'Niemcy',CA:'Kanada',XX:'Brak kraju'}
+function controls(id,opts,value,fn){
+ let parent=$(id);parent.replaceChildren()
+ for(let [k,v] of Object.entries(opts)){
+ let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',String(value===k))
+ b.onclick=()=>{fn(k);for(let el of parent.children)el.setAttribute('aria-pressed',String(el===b));render()};parent.append(b)
+ }}
+function decide(c,p,a,l){
+ if(p==='cancel')return ['hold','Anulowane','Zamówienie zostało anulowane.','Nie przekazuj do produkcji.']
+ if(p!=='yes')return ['hold','Wstrzymaj','Płatność nie została potwierdzona.','Poczekaj na potwierdzenie płatności.']
+ if(c==='XX'||a!=='ok')return ['hold','Sprawdź adres','Brakuje kraju lub kodu pocztowego.','Uzupełnij dane przed wyborem realizacji.']
+ if(c!=='US')return ['own','Własna pracownia','Dostawa poza USA. Projekt zakłada obsługę zamówienia we własnym zakresie.','Do sprawdzenia w sklepie: wykluczenie automatycznego druku.']
+ if(!l)return ['hold','Sprawdź wariant','Ten format nie ma powiązania z Creativehub.','Zweryfikuj SKU przed przekazaniem do druku.']
+ return ['print','The Print Space','Dostawa do USA. Wariant ma powiązanie z Creativehub.','Planowany proces: zlecenie druku i wysyłka bezpośrednio do klienta.']
+}
+function sample(c=country,p=$('paid').value,a=$('address').value,l=$('linked').checked){
+ return {c,p,a,l,sku:'DEMO-C01-'+size,result:decide(c,p,a,l)}}
+function render(){
+ let r=sample();$('sku').textContent=r.sku
+ document.querySelector('svg').style.height=size==='A2'?'89%':size==='A3'?'77%':'61%'
+ $('result').className='result '+r.result[0];$('dest').textContent=names[country]+' · proponowana realizacja'
+ ;['who','why','action'].forEach((k,i)=>$(k).textContent=r.result[i+1])
+}
+function rows(){
+ $('count').textContent='Historia prób · '+log.length
+ $('csv').disabled=$('clear').disabled=!log.length
+ $('list').replaceChildren()
+ for(let item of log){let row=document.createElement('div');row.className='log'
+ for(let text of [item.sku,names[item.c],{yes:'Opłacone',cancel:'Anulowane',no:'Oczekiwanie'}[item.p],item.result[1]]){
+ let el=document.createElement('span');el.textContent=text;row.append(el)}
+ $('list').append(row)}
+ $('status').textContent=log.length?'':'Zapisz próbę lub porównaj dwa kraje dla tego samego SKU.'
+}
+controls('countries',names,country,k=>country=k)
+controls('formats',{A4:'A4',A3:'A3',A2:'A2'},size,k=>size=k)
+for(let id of ['paid','address','linked'])$(id).onchange=render
+$('add').onclick=()=>{log.unshift(sample());rows();$('status').textContent='Zapisano próbę lokalnie w tej karcie.'}
+$('pair').onclick=()=>{log.unshift(sample('US'),sample('PL'));rows();$('status').textContent='Ten sam wariant i ustawienia, dwa kraje dostawy.';$('count').scrollIntoView({block:'nearest'})}
+$('clear').onclick=()=>{log=[];rows()}
+$('csv').onclick=()=>{let csv=['SKU;Kraj;Platnosc;Adres;Creativehub;Wynik',...log.map(x=>[x.sku,x.c,x.p,x.a,x.l,x.result[1]].join(';'))].join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='routing-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+render();rows()
+</script></html>
