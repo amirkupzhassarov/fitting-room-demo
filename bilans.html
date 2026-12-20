@@ -1,0 +1,45 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bilans • Próbka audytu</title><style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);color:#183534;background:#f5f6f2;font:15px/1.5 system-ui,sans-serif}header,footer,.line,.tools,.brand,.row,.info{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0;border-bottom:1px solid #d9ded7}.brand{font-weight:700;font-size:23px;letter-spacing:-1px}.mark{width:34px;height:34px;border-radius:11px;background:#153f3b;display:flex;align-items:end;justify-content:center;gap:3px;padding:8px}.mark i{background:#c7f58b;width:4px;border-radius:2px;height:50%}.mark i+i{height:100%}.mark i:last-child{height:74%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #daded7;background:white;border-radius:28px;font-size:14px;font-weight:550;padding:11px 18px}button:hover{box-shadow:0 3px 10px #16322e14}.dark{background:#153f3b;color:white;border:0}h1,h2,p{margin:0}h1{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.065em;font-weight:550;line-height:1.1;margin:36px 0 12px}p,footer{color:#586c68}.intro{font-size:17px;margin-bottom:27px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:20px}.box{background:white;border-radius:23px;padding:28px;border:1px solid #e2e5df;min-width:0}.top{background:#153f3b;color:white;border:0;display:flex;flex-direction:column;justify-content:space-between}.tag{font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase}.top .tag{color:#d3fba0}.ring{width:146px;flex-shrink:0;transform:rotate(-90deg)}.big{font-size:clamp(43px,4.8vw,65px);letter-spacing:-.06em;line-height:1.15;font-weight:500}.top p{color:#d0e0d9;font-size:14px}.top .line{padding:16px 0;gap:0;flex-wrap:nowrap}.top .line>div{min-width:0}.tip{padding-top:15px;border-top:1px solid #ffffff40;font-size:14px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}label{font-size:13px;color:#51635f;display:block;min-width:0}input{display:block;width:100%;background:#f6f8f4;border:1px solid #dce4dc;padding:11px 12px;border-radius:10px;font-size:18px;font-weight:550;color:#124e60;margin-top:6px}input:focus{outline:2px solid #2b7469}h2{font-size:23px;letter-spacing:-.045em;font-weight:550}.reset{color:#1b6053;background:none;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}.small{font-size:13px}.cases{margin:20px 0}.row{justify-content:start;flex-wrap:wrap;margin:20px 0;gap:8px}.row button{font-size:13px;padding:9px 14px}.row [aria-pressed=true]{background:#163f3c;color:white}.check{display:grid;grid-template-columns:1fr 1.5fr auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid #e2e5df}.status{border-radius:8px;background:#e4f5df;color:#285727;font-size:12px;font-weight:650;padding:7px 10px;text-align:center}.warn{background:#ffeadb;color:#8e3d1a}.num{font-size:12px;color:#658580;margin-right:14px}.check p{font-size:14px}footer{font-size:13px;padding:0 0 26px;flex-wrap:wrap}#score{background:#ecf1ed;padding:6px 12px;border-radius:10px;font-size:14px;white-space:nowrap}.ring circle{transition:stroke-dasharray .35s}.invalid{color:#9c4014}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.box{padding:20px}.top .line{justify-content:space-around}.check{grid-template-columns:1fr auto;gap:6px}.check p{grid-column:1/-1;grid-row:2}.intro{font-size:15px}.ring{width:118px}.row{gap:5px}.row button{font-size:12px;padding:8px 10px}header .tag{display:none}.line h2{font-size:20px}}
+@media(max-width:450px){.ring{width:93px}.box{padding:16px}.inputs{gap:12px 8px}.num{display:none}.top .line{justify-content:space-between}.line{flex-wrap:wrap}.big{font-size:39px}label{font-size:12px}.check{font-size:14px}.status{font-size:11px}.brand{font-size:21px}.top p{max-width:173px}header button{padding:10px 14px}}
+@media print{body{width:100%;print-color-adjust:exact}.layout{grid-template-columns:1fr 1fr}.ring{width:82px}.tools,.reset,.row{display:none}.box{padding:15px}.check{padding:9px 0;break-inside:avoid}h1{font-size:32px;margin-top:12px}.intro{margin-bottom:12px}.big{font-size:36px}header{padding:8px 0}.cases{margin:10px 0}}</style>
+<header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Bilans</div><span class="tag">Próbka audytu · Dane fikcyjne</span><div class="tools"><button class="dark" onclick="window.print()">Drukuj / PDF</button></div></header>
+<h1>Sprawdź, czy liczby się zgadzają.</h1><p class="intro">Zmień kwoty lub wybierz scenariusz. Zobacz, kiedy raport wymaga korekty.</p>
+<div class="layout">
+<section class="box top"><span class="tag">Budżet domowy / poduszka finansowa</span><div class="line"><div><div class="big" id="cover"></div><p>Na tyle wystarczą oszczędności przy obecnych wydatkach.</p></div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="#39605a" stroke-width="12"/><circle id="arc" cx="50" cy="50" r="41" fill="none" stroke="#cefa92" stroke-linecap="round" pathLength="100" stroke-width="12"/></svg></div><div class="tip" id="target"></div></section>
+<section class="box"><div class="line"><h2>Dane do testu</h2><button class="reset" onclick="preset(0)">Przywróć dane</button></div><div class="inputs"></div><p class="small" id="hint"></p></section></div>
+<section class="box cases"><div class="line"><h2>Raport kontroli</h2><b id="score"></b></div><div class="row"></div><div id="report" aria-live="polite"></div></section>
+<footer>Prototyp w przeglądarce · Przykładowe dane · Bez dostępu do plików klienta<span>Bilans / 01</span></footer>
+<script>
+const $=s=>document.querySelector(s), money=n=>(n/100).toLocaleString('pl-PL',{maximumFractionDigits:2})+' zł'
+const samples=['Dane bazowe','Brak wydatków','Duplikat','Transfer','Korekta','Pełna wpłata','Nadpłata']
+let mode=0
+$('.inputs').innerHTML=['Oszczędności (zł)','Wydatki / miesiąc (zł)','Kwota faktury (zł)','Wpłata klienta (zł)'].map(x=>'<label>'+x+'<input type="text" inputmode="decimal" maxlength="12" oninput="update()"></label>').join('')
+const inputs=[...document.querySelectorAll('input')]
+$('.row').innerHTML=samples.map((s,i)=>'<button onclick="preset('+i+')">'+s+'</button>').join('')
+function preset(i){mode=i;inputs.forEach((e,k)=>e.value=[12000,i===1?'':5000,2000,i===5?2000:i===6?2300:800][k]);update()}
+function cents(e){const v=e.value.trim().replace(',','.');return /^\d{1,9}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):null}
+function update(){
+let [sav,cost,inv,paid]=inputs.map(cents),valid=sav!==null&&cost>0,ok=inv>0&&paid!==null,ratio=valid?sav/cost:0
+const entries=[['W-17',paid]], moves=mode===3?[-50000,50000]:[]
+if(mode===2)entries.push(['W-17',paid])
+const unique=new Map(entries),dup=unique.size!==entries.length,net=moves.reduce((a,b)=>a+b,0)
+let correction=mode===4?-20000:0,due=inv+correction-[...unique.values()].reduce((a,b)=>a+b,0),good=ok&&inv+correction>0
+$('#cover').textContent=valid?ratio.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' mies.':'Brak danych'
+$('#cover').style.fontSize=ratio>=100||!valid?'30px':''
+$('#cover').style.overflowWrap='anywhere'
+$('#arc').setAttribute('stroke-dasharray',Math.min(100,ratio*100/3)+' 100')
+$('#target').textContent=!valid?'Uzupełnij oszczędności i dodatnie wydatki.':ratio>=3?'Cel 3 miesięcy osiągnięty.':'Do celu 3 miesięcy brakuje '+money(3*cost-sav)+'.'
+$('#hint').textContent=good?'Firma · '+(due<0?'Nadpłata '+money(-due):due===0?'Faktura opłacona':'Do zapłaty '+money(due))+(correction?' po korekcie −200 zł.':'.'):'Sprawdź kwotę faktury i wpłatę. Podaj kwoty nieujemne z maks. 2 miejscami po przecinku.'
+let rows=[
+['Pokrycie wydatków',valid?'Oszczędności / wydatki miesięczne. Wynik pokazany z jednym miejscem po przecinku.':'Nie dzielimy przez zero. Sprawdź kwoty w budżecie domowym.',valid],
+['Należności',!good?'Brak poprawnych danych do rozliczenia.':due<0?'Sprawdź nadwyżkę '+money(-due)+' przed rozliczeniem.':due===0?'Saldo wynosi 0 zł. Faktura zamknięta.':'Otwarte saldo '+money(due)+'. '+(paid?'Wpłata częściowa.':'Brak wpłaty.'),good&&due>=0],
+['Duplikaty',dup?'Dwa wpisy W-17. Drugi wpis wstrzymany, wpłata liczona raz.':'Jeden wpis W-17 w rejestrze wpłat.',!dup],
+['Transfer własny',mode===3?'Konto A −500 zł, konto B +500 zł. Zmiana łącznych środków '+money(net)+'.':'Brak przelewów wewnętrznych w próbce.',net===0],
+['Korekty',correction?(good?'Faktura po obniżce o 200 zł wynosi '+money(inv+correction)+'.':'Korekta wymaga sprawdzenia kwoty faktury.'):'Brak korekt w próbce.',!correction||good]]
+let flags=rows.filter(r=>!r[2]).length
+$('#score').textContent='Do sprawdzenia · '+flags
+$('#report').innerHTML=rows.map(([n,d,v],j)=>'<div class="check"><b><span class="num">0'+(j+1)+'</span>'+n+'</b><p>'+d+'</p><span class="status '+(!v?'warn':'')+'">'+(!v?'Sprawdź':j===3&&mode!==3||j===4&&!correction?'Brak wpisów':'OK')+'</span></div>').join('')
+document.querySelectorAll('.row button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))}
+preset(0)
+</script></html>
