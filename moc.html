@@ -1,0 +1,76 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moc — jedna decyzja operatora</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#171d35;font:15px/1.45 'Segoe UI',sans-serif}main{width:min(1160px,94%);margin:4vh auto}header,footer,.row,.brand,.user,.meters{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:700;letter-spacing:-1px}.brand svg{width:36px}header{padding:0 6px 24px}small,footer,.user{color:#55657c;font-size:13px}.user b{background:#e1edff;color:#1455a8;padding:9px;border-radius:50%}.shell{border-radius:30px;background:white;overflow:hidden;box-shadow:0 22px 60px #2e507911;border:1px solid #e0e7f1;display:grid;grid-template-columns:55% 45%}.art{background:linear-gradient(145deg,#f6fbff,#deebfc);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:34px}.art>svg{width:calc(100% + 48px);margin:-12px -24px -15px;overflow:visible}.kicker{font-size:11px;font-weight:700;letter-spacing:1.65px;color:#406081}h2,h1,p{margin:0}h2{font-size:25px;letter-spacing:-.9px}.meters{padding:17px 21px;background:#ffffffd9;border:1px solid white;border-radius:18px;gap:4px}.meters b{display:block;font-size:19px;letter-spacing:-.6px}.meters div{flex:1}.meters div+div{padding-left:5%;border-left:1px solid #dfe6ef}.panel{padding:38px;display:flex;flex-direction:column;justify-content:center;gap:16px}.status{padding:6px 11px;background:#fff0df;color:#994007;border-radius:40px;font-size:13px;font-weight:600}.ok .status{background:#dcf8eb;color:#006744}h1{font-size:clamp(30px,3vw,42px);line-height:1.09;letter-spacing:-.05em}p{color:#52627a}.chart{width:100%;display:block}button{font:600 15px 'Segoe UI',sans-serif;background:#1565c0;color:white;border:none;border-radius:13px;cursor:pointer;padding:16px;transition:.2s}button:hover{background:#0f4d96;transform:translateY(-2px)}button:active{transform:scale(.98)}.decision{padding:16px 0;border-top:1px solid #e2e8f2}.decision b{display:block;font-size:18px}.decision strong{font-size:21px;white-space:nowrap;color:#1565c0}footer{padding:20px 6px;flex-wrap:wrap}.art svg text,.chart text{font-family:'Segoe UI',sans-serif}#trace{stroke-dasharray:6 7;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-52}}@media(prefers-reduced-motion:reduce){#trace{animation:none}}@media(max-width:880px){.shell{grid-template-columns:1fr}main{max-width:610px;margin:18px auto}.panel,.art{padding:22px}.meters{padding:11px}.meters b{font-size:16px}.meters div+div{padding-left:3%}.art>svg{margin:0 -16px;width:calc(100% + 32px)}.user{font-size:12px}.decision b{font-size:16px}.panel{gap:12px}.status{font-size:12px}.user b{display:none}h2{font-size:22px}header{padding-bottom:16px}.decision strong{font-size:17px}footer{gap:4px}}@media(max-width:370px){.panel,.art{padding:14px}.meters b{font-size:14px}small{font-size:12px}.art>svg{width:100%;margin:auto}}
+</style>
+<main><header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#1565c0"/><path d="M8 25L15 14 21 25 28 14 33 23" fill="none" stroke="white" stroke-width="3.6" stroke-linejoin="round"/></svg>Moc</div><div class="user"><b>AK</b>Anna · operator obiektu</div></header>
+<div class="shell"><div class="art"><div><div class="kicker">OBIEKT 01 &nbsp; / &nbsp; WROCŁAW</div><h2>Hala produkcyjna</h2></div>
+<svg id="scene" viewBox="0 0 600 426" role="img" aria-label="Hala z panelami fotowoltaicznymi i stacjami ładowania"><defs><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter><pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L52 30M52 0L0 30" stroke="#acc6e5" stroke-width=".7" opacity=".45"/></pattern></defs><rect width="600" height="426" fill="url(#grid)"/><g id="world" transform="translate(300,68) matrix(.866 .5 -.866 .5 0 0)"></g><g id="tags"></g></svg>
+<div class="meters"><div><small>Prąd dziś</small><b>1 840 kWh</b></div><div><small>Woda dziś</small><b>12,6 m³</b></div><div><small>Gaz dziś</small><b>86 m³</b></div></div></div>
+<div class="panel"><div class="row"><span class="status" id="state"></span><small>Prognoza · 14:00</small></div><h1 id="title" aria-live="polite"></h1><p id="sub"></p><svg class="chart" viewBox="0 0 400 167" id="chart" role="img"></svg>
+<div class="row decision"><div><small>Ładowanie floty · 30 min</small><b id="time"></b></div><strong id="delta"></strong></div>
+<button id="action"></button></div></div><footer><span>Koncepcja grafiki na stronę główną · dane przykładowe</span><span>Symulacja bez sterowania urządzeniami</span></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+let g=''
+const rect=(x,y,w,h,c,r=0)=>g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const poly=(p,c)=>g+='<polygon points="'+p.join(' ')+'" fill="'+c+'"/>'
+function box(x,y,z,w,d,h,top='#fff',l='#c9d9ec',r='#97b2d2'){
+ let X=x+w,Y=y+d,Z=z+h
+ poly([[x-Z,y-Z],[X-Z,y-Z],[X-Z,Y-Z],[x-Z,Y-Z]],top)
+ poly([[x-Z,Y-Z],[X-Z,Y-Z],[X-z,Y-z],[x-z,Y-z]],l)
+ poly([[X-Z,y-Z],[X-Z,Y-Z],[X-z,Y-z],[X-z,y-z]],r)
+}
+g+='<g filter="url(#shadow)">';rect(15,15,310,310,'#92aed2',20);g+='</g>'
+box(0,0,-10,320,320,10,'#d0deed','#afc4dd','#89a6c8')
+rect(6,6,308,308,'#b2c7de',5);rect(12,12,234,204,'#e7edf5',6)
+for(let n=15;n<310;n+=23){rect(n,298,12,2,'#f4faff');rect(286,n,2,12,'#fff')}
+for(let n=0;n<6;n++)rect(30+n*41,232,2,54,'#eff7ff')
+box(42,35,0,190,146,76)
+rect(-30,-37,182,138,'#e0e9f7')
+for(let i=0;i<12;i++)rect(-28+i*15,-35,1,132,'#fff')
+for(let i=0;i<4;i++)for(let j=0;j<5;j++){
+ let x=51+i*33,y=44+j*25
+ box(x,y,76,30,22,3,'#2466b9','#1a4383','#123664')
+ for(let k=1;k<5;k++)rect(x-79+k*6,y-79,.5,22,'#85bfee')
+ rect(x-79,y-68,30,.6,'#89bbef')
+}
+for(let i=0;i<3;i++){box(191,52+i*37,76,23,23,10);rect(109,-30+i*37,15,15,'#7696bb',8)}
+for(let i=0;i<14;i++)box(232,40+i*10,7,1,1,63,'#cde3fb','#cde3fb','#cde3fb')
+for(let i=0;i<4;i++){
+ box(232,45+i*34,42,1,28,18,'#406898','#356199','#386095')
+ box(56+i*41,181,0,33,2,42,'#91adc9','#809fc3','#526c95')
+ for(let k=0;k<7;k++)box(57+i*41,183,k*5+3,31,1,1,'#ccdcef','#c9d8ed')
+ box(50+i*43,181,54,39,1,11,'#4772a6','#426998')
+}
+box(157,122,0,96,87,51);rect(110,75,88,79,'#e8eff8')
+for(let j=0;j<2;j++)for(let i=0;i<7;i++){
+ box(162+i*12,209,6+j*23,10,1,16,'#719cc8','#477db4')
+ box(253,126+i*11,6+j*23,1,9,16,'#537dab','#5081b6','#31558b')
+}
+for(let i=0;i<4;i++){
+ let x=40+i*41
+ box(x,223,0,10,7,20,'white','#fff','#87a8cb');box(x+2,230,11,6,1,6,'#2662b4','#1454ac')
+ if(i!==2){box(x-6,237,0,23,39,9,i?'#fff':'#3286f5');box(x-4,245,9,19,21,7,'#4975a3','#284574','#243d60');rect(x-18,233,17,11,i?'#fff':'#3286f5',2)}
+}
+for(let i=0;i<6;i++){let y=18+i*34;box(262,y,0,4,4,16);g+='<ellipse cx="242" cy="'+(y-20)+'" rx="10" ry="10" fill="#5b9d92"/><circle cx="239" cy="'+(y-24)+'" r="8" fill="#80bcaa"/>'}
+$('world').innerHTML=g
+function tag(x,y,a,b,str,c){
+return '<path d="M'+a+' '+b+'V'+(y+16)+'H'+(x+70)+'" stroke="'+c+'" stroke-width="2" fill="none"/><circle cx="'+a+'" cy="'+b+'" r="6" fill="'+c+'" stroke="white" stroke-width="3"/><rect x="'+x+'" y="'+y+'" width="144" height="34" rx="12" fill="'+c+'"/><text x="'+(x+72)+'" y="'+(y+22)+'" text-anchor="middle" font-size="15" fill="white" font-weight="600">'+str+'</text>'}
+let moved=false
+function draw(){
+ const color=moved?'#08775e':'#b24c09',blue='#1565c0'
+ $('tags').innerHTML=tag(50,34,245,101,'PV · 48 kW',blue)+tag(430,97,370,204,'Hala · 280 kW','#1c3153')+tag(24,329,157,245,moved?'EV · 0 kW':'EV · 32 kW',color)
+ const base=[156,169,181,174,185,201,218,211,232,207,201,192,189,174,169,151,157],power=base.map((v,i)=>v+((moved?12:8)===i?32:0)),x=i=>15+23*i,y=v=>132-(v-145)*.82
+ $('state').textContent=moved?'W granicach limitu':'Ryzyko przekroczenia'
+ $('title').textContent=moved?'18 kW zapasu':'14 kW ponad limit'
+ $('sub').textContent=moved?'Po przesunięciu ładowania pobór o 14:00 spada do 232 kW. O 16:00 wyniesie 221 kW.':'O 14:00 zakład pobierze z sieci 264 kW. Sprawdź, co zmieni przesunięcie ładowania na 16:00.'
+ $('time').textContent=moved?'16:00 – 16:30':'14:00 – 14:30'
+ $('delta').textContent=moved?'−32 kW o 14:00':'32 kW'
+ $('action').textContent=moved?'Wróć do pierwotnego planu':'Sprawdź ładowanie o 16:00'
+ document.body.className=moved?'ok':''
+ const pts=power.map((v,i)=>x(i)+','+y(v)).join(' ')
+ $('chart').setAttribute('aria-label','Prognozowany pobór o 14:00: '+power[8]+' kW. Limit 250 kW.')
+ $('chart').innerHTML='<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#81bdff" stop-opacity=".5"/><stop offset="1" stop-color="#81bdff" stop-opacity="0"/></linearGradient></defs>'+[80,105,130].map(n=>'<path d="M15 '+n+'H385" stroke="#e7edf6"/>').join('')+'<path d="M15 133 L'+pts+' L383 133Z" fill="url(#fill)"/><path d="M15 '+y(250)+'H385" stroke="#ae5524" stroke-dasharray="4 4"/><text x="15" y="37" fill="#944318" font-size="13">Limit 250 kW</text><polyline points="'+pts+'" fill="none" stroke="'+blue+'" stroke-width="3.5" stroke-linejoin="round"/><circle cx="199" cy="'+y(power[8])+'" r="6" fill="'+color+'" stroke="white" stroke-width="2"/><text x="199" y="20" font-weight="700" fill="'+color+'" text-anchor="middle">'+power[8]+' kW</text>'+[0,4,8,12,16].map(i=>'<text x="'+x(i)+'" y="155" font-size="12" text-anchor="middle" fill="#59718c">'+(10+i/2)+':00</text>').join('')
+}
+$('action').onclick=()=>{moved=!moved;draw()};draw()
+</script></html>
