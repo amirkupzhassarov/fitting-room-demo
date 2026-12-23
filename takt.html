@@ -1,0 +1,72 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takt — test ścieżki zakupowej</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#1f2425;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1120px,93%);margin:auto}nav,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px;border-bottom:1px solid #dcded9}.logo{font-size:28px;font-weight:760;letter-spacing:-1.6px}.mark{color:#f45021;letter-spacing:-3px;margin-right:9px}button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit;border:0;background:transparent;padding:9px 12px;border-radius:10px;transition:background .18s,transform .18s}button:hover{background:#0001}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #4888f5}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.2vw,55px);font-weight:620;line-height:1.09;letter-spacing:-.055em}h2{font-size:23px;letter-spacing:-.8px}small,.soft{color:#636969;font-size:13px}.intro{margin:38px 0 28px}.intro p{margin-top:10px;color:#606768}.switch{display:flex;background:#e7e8e4;border-radius:14px;padding:4px;flex:none}.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0001}.grid{display:grid;grid-template-columns:42fr 58fr;gap:24px;align-items:start}.shop,.panel{background:white;border:1px solid #dedfdb;border-radius:24px;overflow:hidden;box-shadow:0 5px 16px #2222,0 1px 2px #00000005}.panel{box-shadow:none}.store{padding:15px 23px;font-size:17px;font-weight:700;letter-spacing:-.6px}.store small{font-weight:400;letter-spacing:0}.stage{height:264px;display:grid;place-items:center;background:radial-gradient(ellipse at 27% 17%,#fffdf9,#e9e6df 70%,#dbd7ce);position:relative}.stage svg{height:100%;width:100%;position:absolute;transition:transform .4s}.stage:hover svg{transform:scale(1.035)}.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#747570}.pad{padding:22px 24px}.pad p{margin:6px 0 16px}.primary{width:100%;padding:15px;background:#202424;color:white;border-radius:14px;margin-top:16px}.primary:hover{background:#3c4241}.qty{display:flex;align-items:center;gap:7px;background:#f4f4f2;border-radius:12px}.qty button{font-size:18px;padding:5px 14px}.swatch{width:31px;height:31px;background:var(--c);border-radius:50%;border:3px solid white;margin-right:7px;vertical-align:middle}.swatch:hover{background:var(--c);transform:scale(1.08)}.swatch[aria-pressed=true]{outline:1px solid #171e22}.panel>.bar{padding:22px 24px 18px}.panel .pad{padding-top:0}.status{background:#e5f4e9;border-radius:22px;color:#236748;font-size:13px;font-weight:600;padding:6px 12px}.bad{background:#ffeddf;color:#ac3918}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}.steps div{padding-top:10px;border-top:4px solid #e9eae7;color:#767975;font-size:12px}.steps .done{border-color:#348161;color:#256748}.steps .issue{border-color:#e95024;color:#b73c13}.hint{background:#f5f6f3;border-radius:14px;padding:15px 17px;line-height:1.55;margin:4px 0 18px;font-size:14px}.hint.bad{background:#fff1e8}.row{padding:14px 0;border-bottom:1px solid #edeeea}.row:last-child{border:0}.events{border-top:1px solid #e6e6e2}.event{display:flex;align-items:center;gap:12px;padding:14px 0;width:100%;border-bottom:1px solid #e6e6e2;border-radius:0;text-align:left}.event:hover{background:#f9f9f6}.event i{border-radius:50%;background:#e7f3eb;color:#267359;font:600 14px/28px Arial;text-align:center;min-width:28px}.event.error i{color:#bd3915;background:#ffebe0}code{font-size:13px}.event small{display:block;font-weight:400;margin-top:4px}.end{margin-left:auto;text-align:right;white-space:nowrap}.event span:last-child{font-weight:400;color:#747775;font-size:17px}.links{padding-top:12px}.links button{padding:8px;font-size:13px}.preview{background:#202524;color:white;padding:18px 22px}.preview .tag{color:#b4bdb9}.preview pre{font:12px/1.65 Consolas,monospace;color:#cde3c5;margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.muted{font-size:13px;color:#676e6a;margin:20px 0 36px}.okicon{font-size:28px;color:#1c714b}.txt{line-height:1.6}.back{padding-left:0}.center{text-align:center}.checkout{padding:26px}.checkout .stage{height:153px;border-radius:15px;margin-bottom:20px}.shop .bar strong{font-size:19px}.panel .bar h2{font-size:21px}#jump{display:none}
+@media(max-width:900px){.intro{align-items:start;flex-direction:column}.grid{gap:14px;grid-template-columns:1fr 1.1fr}.pad,.checkout,.panel>.bar{padding:17px}.steps div{font-size:11px}.intro{margin:28px 0 18px}.panel .bar h2{font-size:18px}}
+@media(max-width:740px){main,nav{width:min(92%,510px)}.grid{grid-template-columns:1fr}nav{height:60px}.stage{height:210px}.switch{width:100%}.switch button{flex:1;font-size:13px;padding:10px 4px}.intro p{font-size:14px}.store{padding:12px 17px}.pad h2{font-size:21px}.bar{gap:6px}.status{font-size:12px;padding:6px 9px}.panel .bar h2{font-size:17px}.event{gap:7px;font-size:12px}.event code{font-size:12px}.event small{font-size:11px}.tag{font-size:10px}.links button{font-size:12px;padding:7px 3px}#jump{display:block;width:100%;margin-top:7px;font-size:12px;color:#525955}.shop .bar strong{font-size:16px}nav small{display:none}.checkout{padding:16px}.steps div{font-size:10px}.stage svg{max-width:100%}}
+</style>
+<nav><div class=logo><span class=mark>///</span>Takt</div><small>Laboratorium e-commerce · GA4</small><button id=reset>↻ &nbsp;Zacznij od nowa</button></nav>
+<main><div class="intro bar"><div><h1>Jeden zakup. Ile zdarzeń?</h1><p>Przejdź przez koszyk i sprawdź, czy kwota w analityce zgadza się z zamówieniem.</p></div><div class=switch><button id=bug>Przed poprawką</button><button id=fix>Po poprawce</button></div></div>
+<div class=grid><article class=shop><div class="bar store">Minuta<span class=tag>Sklep demo</span><small id=count></small></div><div id=view></div></article><section class=panel id=panel><div class=bar><h2>Kontrola zdarzeń</h2><div id=badge class=status></div></div><div class=pad><div class=steps id=steps></div><div id=note class=hint aria-live=polite></div><div class=events id=events></div><div class="links bar"><button id=quick>Odtwórz cały zakup</button><button id=export>Pobierz JSON</button></div></div><div class=preview><div class=tag>Podgląd dataLayer · <span id=label></span></div><pre id=code></pre></div></section></div>
+<p class=muted>Interaktywny prototyp na fikcyjnych danych. Błędy są celowo zasymulowane. Wszystko działa lokalnie, bez płatności i wysyłania danych do GA4, GTM lub Comarch.</p></main>
+<script>
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2})+' zł'
+const colors=[['Mandarynka','#ff5724','#ff9765','#9c250c'],['Szałwia','#739781','#bcd7ba','#284a3b'],['Grafit','#43484b','#8d9393','#141618']]
+let shade=0,qty=1,step=0,good=false,selected=-1,rows=[],seq=1
+function clock(){
+const [,c,hi,lo]=colors[shade]
+return `<div class=stage><svg viewBox="0 0 430 270" role="img" aria-label="Zegar stołowy w kolorze ${colors[shade][0]}">
+<defs><linearGradient id=case x2=".8" y2="1"><stop stop-color="${hi}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
+<radialGradient id=face cx=".4" cy=".68" r=".7"><stop stop-color="#fffef5"/><stop offset=".84" stop-color="#f5f1e7"/><stop offset="1" stop-color="#bbb4a2"/></radialGradient>
+<filter id=blur x="-60%" width="220%" y="-200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<ellipse cx="241" cy="242" rx="136" ry="10" opacity=".28" filter="url(#blur)"/>
+<ellipse cx="220" cy="239" rx="94" ry="5" opacity=".4" filter="url(#blur)"/>
+<rect x="197" y="19" width="44" height="19" rx="7" fill="url(#case)"/>
+<rect x="119" y="27" width="214" height="213" rx="52" fill="url(#case)"/>
+<rect x="99" y="27" width="214" height="213" rx="52" fill="url(#case)" stroke="${hi}"/>
+<rect x="101" y="30" width="210" height="207" rx="51" fill="${c}" opacity=".78"/>
+<g transform="translate(206 133)"><circle r="92" fill="${lo}"/><circle r="89" fill="url(#face)"/>
+${Array.from({length:60},(_,i)=>'<path d="M0 -81V-'+(i%5?77:71)+'" stroke="#252721" stroke-width="'+(i%5?1:3)+'" transform="rotate('+i*6+')"/>').join('')}
+<text y="43" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#393833">minuta</text>
+<path d="M-41 -24L0 0L53 -30" fill="none" stroke="#22241f" stroke-width="8" stroke-linecap="round"/><path d="M-11 -15L39 55" stroke="${c}" stroke-width="2"/><circle r="7" fill="${c}"/><circle r="2" fill="#222"/><path d="M-75 -28 Q-55 -81 2 -82" stroke="white" stroke-width="3" opacity=".45" fill="none"/></g></svg></div>`}
+const names=['view_item','add_to_cart','begin_checkout','purchase'],labels=['Produkt','Koszyk','Dostawa','Zakup']
+function render(){
+let total=qty*149,sku='M0'+(shade+1),id='TEST-'+(100+seq)
+$('count').textContent='Koszyk · '+(step>0&&step<3?qty:0)
+$('bug').setAttribute('aria-pressed',!good);$('fix').setAttribute('aria-pressed',good)
+let line=(k,v)=>'<div class=row><span>'+k+'</span><b>'+v+'</b></div>'
+let amount='<div class=bar><div class=qty><button aria-label="Zmniejsz ilość" data-d="-1" '+(qty===1?'disabled':'')+'>−</button>'+qty+'<button aria-label="Zwiększ ilość" data-d="1" '+(qty===9?'disabled':'')+'>+</button></div><strong>'+money(total)+'</strong></div>'
+let html=step===0?clock()+'<div class=pad><h2>Zegar stołowy 01</h2><p class=soft>Cichy mechanizm · 149,00 zł / szt.</p><div class=bar><div>'+colors.map(([n,c],i)=>'<button class=swatch aria-label="'+n+'" aria-pressed="'+(i===shade)+'" data-color="'+i+'" style="--c:'+c+'"></button>').join('')+'</div><small>'+colors[shade][0]+'</small></div><p></p>'+amount:'<div class=checkout>'+clock()+(step===3?'<div class=okicon>✓</div><h2>Zamówienie testowe</h2><p>'+id+' · Bez obciążenia konta</p>':'<h2>'+(step===1?'Twój koszyk':'Dostawa i płatność')+'</h2>')+line('Zegar 01 · '+colors[shade][0],qty+' × 149 zł')+line('Odbiór w punkcie','0,00 zł')+line('Razem',money(total))+(step===2?'<small>Tryb testowy. Płatność symulowana.</small>':'')
+$('view').innerHTML=html+'<button class=primary id=next>'+['Dodaj do koszyka','Przejdź do dostawy','Zamów testowo','Nowy test'][step]+'</button>'+(step===1?'<button class=back id=remove>Usuń i wybierz ponownie</button>':'')+'<button id=jump>Pokaż zdarzenia ('+(step===3&&!good?5:step+1)+')</button></div>'
+rows=names.slice(0,step+1).map((event,i)=>({event,ecommerce:{currency:'PLN',value:i===0?149:i===2&&!good?149:total,...(i===3?{transaction_id:id}:{}),items:[{item_id:sku,item_name:'Zegar stołowy 01',item_variant:colors[shade][0],price:149,quantity:i?qty:1}]}}))
+if(step===3&&!good)rows.push(JSON.parse(JSON.stringify(rows[3])))
+const ids=new Set()
+let issues=rows.map(({event,ecommerce:e})=>{
+ if(event==='purchase'){if(ids.has(e.transaction_id))return 'Powtórzony identyfikator '+e.transaction_id;ids.add(e.transaction_id)}
+ let sum=e.items.reduce((v,p)=>v+p.quantity*p.price,0)
+ return e.value!==sum?'Oczekiwano '+money(sum):''})
+let errors=issues.filter(Boolean).length
+$('badge').className='status'+(errors?' bad':'');$('badge').textContent=errors?(errors===1?'1 błąd':errors+' błędy'):step===3?'Test zaliczony':'W toku'
+$('steps').innerHTML=labels.map((n,i)=>'<div class="'+(i>step?'':issues[i]||i===3&&issues[4]?'issue':'done')+'">'+n+'</div>').join('')
+$('note').className='hint'+(errors?' bad':'')
+$('note').textContent=step===3?(good?'Jedno zamówienie, jedno zdarzenie purchase. Kwota '+money(total)+' zgadza się z koszykiem.':'Ten sam zakup trafił do dataLayer dwa razy.'+(issues[2]?' Przy dostawie pominięto liczbę sztuk.':'')+' Wybierz „Po poprawce”, aby porównać zapis.'):[good?'Przejdź przez zakup lub odtwórz test dla dwóch sztuk.':'Wybierz 2 sztuki i przejdź do dostawy. Sprawdź, czy zdarzenie uwzględnia obie sztuki.','W koszyku: '+money(total)+'. Teraz przejdź do dostawy.',issues[2]?'Wartość begin_checkout to cena jednej sztuki. W koszyku jest '+qty+' szt.':'Kwota przy dostawie jest poprawna. Teraz sprawdź zakup.'][step]
+if(selected<0||selected>=rows.length)selected=rows.length-1
+$('events').innerHTML=rows.map(({event,ecommerce:e},i)=>'<button class="event '+(issues[i]?'error':'')+'" data-index="'+i+'" aria-pressed="'+(selected===i)+'"><i>'+(issues[i]?'!':'✓')+'</i><span><code>'+event+'</code><small>'+(issues[i]||e.transaction_id||sku+' · '+e.items[0].quantity+' szt.')+'</small></span><span class=end>'+money(e.value)+'</span><span>'+(selected===i?'●':'○')+'</span></button>').join('')
+$('label').textContent=rows[selected].event;$('code').textContent=JSON.stringify(rows[selected],null,2)
+}
+function restart(){step=0;qty=1;shade=0;selected=-1;seq++;render()}
+$('view').onclick=e=>{let b=e.target.closest('button');if(!b)return
+if(b.id==='jump'){ $('panel').scrollIntoView({block:'start'});return }
+if(b.id==='remove'||(b.id==='next'&&step===3))return restart()
+if(b.id==='next')step++
+if(b.dataset.color!=null)shade=+b.dataset.color
+if(b.dataset.d)qty=Math.min(9,Math.max(1,qty+Number(b.dataset.d)))
+selected=-1;render()}
+$('events').onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.index;render()}}
+$('quick').onclick=()=>{qty=2;step=3;selected=-1;render()}
+$('reset').onclick=()=>{good=false;restart()}
+$('bug').onclick=()=>{good=false;selected=-1;render()}
+$('fix').onclick=()=>{good=true;selected=-1;render()}
+$('export').onclick=()=>{let a=document.createElement('a');a.download='takt-'+(good?'po':'przed')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+render()
+</script></html>
